@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-50 scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart Pro - Platform Digital Sekolah Menengah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="h-full antialiased text-slate-800 selection:bg-indigo-500 selection:text-white">
+
+    <!-- GLOBAL NAVBAR -->
+    <header id="main-nav" class="bg-white/90 backdrop-blur-md border-b border-slate-100 fixed w-full z-40 top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('landing')">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-200 shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 block leading-none">SITI<span class="text-indigo-600"> KHOIRUN NISA</span></span>
+                    <span id="badge-role" class="text-[9px] uppercase tracking-wider font-bold text-slate-400 block mt-1">Platform LMS Kelas 8</span>
+                </div>
+            </div>
+            
+            <!-- Public Navigation Links (Desktop) -->
+            <nav id="public-nav-links" class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#fitur" class="hover:text-indigo-600 transition-colors">Fitur Unggulan</a>
+                <a href="#jadwal-publik" class="hover:text-indigo-600 transition-colors">Jadwal & Kalender</a>
+                <a href="#statistik" class="hover:text-indigo-600 transition-colors">Statistik</a>
+            </nav>
+
+            <div class="flex items-center gap-3 sm:gap-6">
+                <!-- User Profile Info -->
+                <div id="user-profile-nav" class="hidden items-center gap-2 sm:gap-3">
+                    <div class="w-8 h-8 sm:w-9 h-9 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold text-sm border border-indigo-100 shrink-0">
+                        <i class="fa-regular fa-user text-xs"></i>
+                    </div>
+                    <span id="user-display-name" class="text-xs sm:text-sm font-semibold text-slate-700 hidden sm:inline"></span>
+                </div>
+                
+                <div id="nav-divider" class="hidden h-4 w-px bg-slate-200"></div>
+                
+                <!-- Action Button (Login / Logout) -->
+                <button id="btn-auth-action" onclick="handleAuthNavAction()" class="text-xs sm:text-sm font-bold bg-indigo-600 text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl hover:bg-indigo-700 shadow-md shadow-indigo-600/10 active:scale-95 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span id="btn-auth-text">Masuk</span>
+                </button>
+
+                <!-- Hamburger Menu Button for Mobile -->
+                <button id="btn-mobile-menu" onclick="toggleMobileMenu()" class="block md:hidden text-slate-600 hover:text-indigo-600 text-xl p-1 focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-4 space-y-3 shadow-lg">
+            <a href="#fitur" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-600 hover:text-indigo-600 py-1">Fitur Unggulan</a>
+            <a href="#jadwal-publik" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-600 hover:text-indigo-600 py-1">Jadwal & Kalender</a>
+            <a href="#statistik" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-600 hover:text-indigo-600 py-1">Statistik</a>
+        </div>
+    </header>
+
+    <div class="pt-20 min-h-screen flex flex-col justify-between">
+        
+        <!-- VIEW 1: PREMIUM LANDING PAGE (BERANDA) -->
+        <div id="view-landing" class="block">
+            <!-- Hero Section -->
+            <section class="relative overflow-hidden bg-gradient-to-b from-indigo-50/70 via-white to-slate-50/50 py-12 lg:py-32">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <span class="inline-flex items-center gap-1.5 bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1.5 rounded-full">
+                            <span class="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-pulse"></span> E-Learning & LMS Kelas 8 SMP 
+                        </span>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight sm:leading-none">
+                            Evolusi Belajar Digital <br class="hidden sm:block"><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Jauh Lebih Mudah.</span>
+                        </h1>
+                        <p class="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Learning Management System (LMS) merupakan sebuah sistem berbasis web yang dirancang untuk membantu proses pembelajaran secara digital. LMS memungkinkan dosen atau guru mengelola materi pembelajaran, memberikan tugas, menyelenggarakan kuis, menilai hasil belajar, serta memantau perkembangan peserta didik dalam satu platform yang terintegrasi.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                            <button onclick="navigateTo('auth')" class="w-full sm:w-auto bg-indigo-600 text-white font-bold text-sm px-8 py-4 rounded-xl shadow-xl shadow-indigo-600/20 hover:bg-indigo-700 active:scale-95 transition-all">
+                                Mulai Belajar Sekarang
+                            </button>
+                            <a href="#fitur" class="w-full sm:w-auto text-center bg-white text-slate-700 border border-slate-200 font-semibold text-sm px-6 py-4 rounded-xl shadow-sm hover:bg-slate-50 transition-all">
+                                Pelajari Fitur
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 relative hidden lg:block">
+                        <div class="w-full h-[420px] rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 shadow-2xl p-8 text-white flex flex-col justify-between overflow-hidden relative">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent)]"></div>
+                            <div class="flex justify-between items-center relative z-10">
+                                <div class="text-xs bg-white/20 backdrop-blur-md px-3 py-1 rounded-full font-semibold">Tampilan Utama Sistem</div>
+                                <i class="fa-solid fa-circle text-emerald-400 text-xs animate-ping"></i>
+                            </div>
+                            <div class="space-y-4 relative z-10">
+                                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-amber-400 flex items-center justify-center text-slate-900"><i class="fa-solid fa-file-signature text-sm"></i></div>
+                                    <div class="text-xs"><p class="font-bold">Absensi Real-Time</p><p class="opacity-70">Terintegrasi Google Form</p></div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-teal-400 flex items-center justify-center text-slate-900"><i class="fa-solid fa-list-check text-sm"></i></div>
+                                    <div class="text-xs"><p class="font-bold">Kuis Terstruktur</p><p class="opacity-70">Ujian Paket Maksimal 10 Soal</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fitur Section -->
+            <section id="fitur" class="py-16 bg-white border-y border-slate-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Dirancang Khusus untuk Sekolah Modern</h2>
+                        <p class="text-sm text-slate-500 leading-relaxed">Nikmati integrasi sistem pembelajaran teringkas tanpa hambatan teknis yang rumit.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                        <div class="p-6 sm:p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all hover:scale-[1.02]">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl mb-6 shadow-sm"><i class="fa-solid fa-paste"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Presensi Google Form</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">Sistem tautan pintar yang mempermudah siswa melakukan pencatatan kehadiran harian secara valid dan aman.</p>
+                        </div>
+                        <div class="p-6 sm:p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all hover:scale-[1.02]">
+                            <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl mb-6 shadow-sm"><i class="fa-solid fa-list-check"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Multi-Question Quiz</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">Guru dapat menyusun paket evaluasi mandiri hingga kapasitas 10 soal pilihan berganda dengan kalkulasi skor instan.</p>
+                        </div>
+                        <div class="p-6 sm:p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all hover:scale-[1.02]">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-6 shadow-sm"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Pemberian Materi</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">Pemberian Materi langsung dari tenaga pendidik (Guru).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Public Schedule Segment -->
+            <section id="jadwal-publik" class="py-16 bg-slate-50/50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                    <div class="text-center max-w-2xl mx-auto space-y-2">
+                        <h2 class="text-2xl font-bold text-slate-900">Informasi & Jadwal Umum Kelas 8</h2>
+                        <p class="text-sm text-slate-500">Transparansi jadwal dan agenda penting sekolah yang dapat diakses langsung secara publik.</p>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/60 shadow-sm lg:col-span-2">
+                            <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2"><i class="fa-regular fa-calendar-days text-indigo-600"></i> Jadwal Pelajaran Mingguan</h3>
+                            <div class="overflow-x-auto -mx-4 sm:mx-0">
+                                <div class="inline-block min-w-full align-middle px-4 sm:px-0">
+                                    <table class="w-full text-xs text-left border-collapse">
+                                        <thead>
+                                            <tr class="bg-slate-50 border-b border-slate-100 text-slate-600 font-bold">
+                                                <th class="p-3 whitespace-nowrap">Hari</th>
+                                                <th class="p-3 whitespace-nowrap">Sesi 1 (07:30 - 09:30)</th>
+                                                <th class="p-3 whitespace-nowrap">Sesi 2 (10:00 - 12:00)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                                            <tr><td class="p-3 bg-slate-50 font-bold whitespace-nowrap">Senin</td><td class="p-3 whitespace-nowrap">Matematika</td><td class="p-3 whitespace-nowrap">Bahasa Indonesia</td></tr>
+                                            <tr><td class="p-3 bg-slate-50 font-bold whitespace-nowrap">Selasa</td><td class="p-3 whitespace-nowrap">IPA (Fisika/Biologi)</td><td class="p-3 whitespace-nowrap">Bahasa Inggris</td></tr>
+                                            <tr><td class="p-3 bg-slate-50 font-bold whitespace-nowrap">Rabu</td><td class="p-3 whitespace-nowrap">IPS (Sejarah/Geografi)</td><td class="p-3 whitespace-nowrap">Pendidikan Pancasila (PPKn)</td></tr>
+                                            <tr><td class="p-3 bg-slate-50 font-bold whitespace-nowrap">Kamis</td><td class="p-3 whitespace-nowrap">Seni Budaya / Prakarya</td><td class="p-3 whitespace-nowrap">Informatika</td></tr>
+                                            <tr><td class="p-3 bg-slate-50 font-bold whitespace-nowrap">Jumat</td><td class="p-3 whitespace-nowrap">Pendidikan Agama</td><td class="p-3 whitespace-nowrap">PJOK (Pendidikan Jasmani)</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/60 shadow-sm">
+                            <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-bullhorn text-indigo-600"></i> Kalender Akademik 2026</h3>
+                            <ul class="space-y-3 text-[11px] font-medium text-slate-600">
+                                <li class="flex justify-between items-center p-2.5 bg-slate-50 rounded-lg gap-2"><span class="text-slate-900 font-semibold shrink-0">13 Jul 2026</span> <span class="text-right">Hari Pertama Sekolah</span></li>
+                                <li class="flex justify-between items-center p-2.5 bg-slate-50 rounded-lg gap-2"><span class="text-slate-900 font-semibold shrink-0">21-25 Sep 2026</span> <span class="text-right">Asesmen Tengah Smt</span></li>
+                                <li class="flex justify-between items-center p-2.5 bg-slate-50 rounded-lg gap-2"><span class="text-slate-900 font-semibold shrink-0">07-11 Des 2026</span> <span class="text-right">Asesmen Akhir Smt</span></li>
+                                <li class="flex justify-between items-center p-2.5 bg-slate-50 rounded-lg gap-2"><span class="text-slate-900 font-semibold shrink-0">19 Des 2026</span> <span class="text-right">Pembagian Rapor Smt 1</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistik Section -->
+            <section id="statistik" class="py-12 bg-indigo-900 text-white relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div><p class="text-2xl sm:text-4xl font-extrabold text-amber-400">100%</p><p class="text-[10px] sm:text-xs uppercase tracking-widest text-indigo-200 mt-2 font-semibold">Cloud Secure</p></div>
+                        <div><p class="text-2xl sm:text-4xl font-extrabold text-white">30+</p><p class="text-[10px] sm:text-xs uppercase tracking-widest text-indigo-200 mt-2 font-semibold">Siswa Aktif</p></div>
+                        <div><p class="text-2xl sm:text-4xl font-extrabold text-white">5+</p><p class="text-[10px] sm:text-xs uppercase tracking-widest text-indigo-200 mt-2 font-semibold">Tenaga Pengajar</p></div>
+                        <div><p class="text-2xl sm:text-4xl font-extrabold text-teal-400">10 Soal</p><p class="text-[10px] sm:text-xs uppercase tracking-widest text-indigo-200 mt-2 font-semibold">Soal Kuis</p></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW 2: AUTHENTICATION GATEWAY -->
+        <main id="view-auth" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 my-6 sm:my-12">
+            <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/80 border border-slate-100 overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[500px]">
+                <div class="hidden md:flex md:col-span-5 bg-gradient-to-br from-indigo-600 to-violet-800 p-10 flex-col justify-between relative">
+                    <button onclick="navigateTo('landing')" class="self-start text-xs text-white/80 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-lg font-semibold hover:bg-white/20 transition-all"><i class="fa-solid fa-arrow-left mr-1"></i> Kembali</button>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white leading-tight">Satu Akun, Akses Seluruh Layanan.</h2>
+                        <p class="text-slate-200/80 text-xs mt-3 leading-relaxed">Masuk atau daftarkan akun baru Anda di ekosistem digital EduSmart Pro.</p>
+
+                        <div class="mt-6 flex justify-center">
+                            <img src="https://plus.unsplash.com/premium_vector-1720979731604-5c872b919191?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cGVtYmVsYWphcmFuJTIwdmlzdWFsfGVufDB8fDB8fHww" 
+                                 alt="EduSmart Illustration" 
+                                 class="w-full h-48 object-cover rounded-2xl border border-white/10 shadow-lg">
+                        </div>
+                    </div>
+                    <div class="text-[10px] text-slate-400/60">&copy; 2026 EduSmart Pro.</div>
+                </div>
+
+                <div class="col-span-1 md:col-span-7 p-6 sm:p-12 flex flex-col justify-center bg-slate-50/40">
+                    <div class="max-w-sm w-full mx-auto">
+                        <!-- Mobile back button inside auth frame -->
+                        <button onclick="navigateTo('landing')" class="inline-flex md:hidden items-center text-xs text-slate-500 font-semibold mb-4 hover:text-indigo-600"><i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke Beranda</button>
+                        
+                        <div class="flex bg-slate-100 p-1 rounded-xl mb-6 border border-slate-200/40">
+                            <button id="tab-login" onclick="toggleAuthTab('login')" class="w-1/2 py-2 rounded-lg font-bold text-xs transition-all duration-300 bg-white text-indigo-600 shadow-sm">Masuk</button>
+                            <button id="tab-register" onclick="toggleAuthTab('register')" class="w-1/2 py-2 rounded-lg font-medium text-xs transition-all duration-300 text-slate-500 hover:text-slate-800">Daftar Akun</button>
+                        </div>
+
+                        <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Username</label>
+                                <input type="text" id="login-username" required class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500" placeholder="Username Anda">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Password</label>
+                                <input type="password" id="login-password" required class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500" placeholder="••••••••">
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold text-xs hover:bg-indigo-700 shadow-lg transition-all mt-2">Masuk Aplikasi</button>
+                        </form>
+
+                        <form id="form-register" onsubmit="handleRegister(event)" class="space-y-3 hidden">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">Nama Lengkap</label>
+                                <input type="text" id="reg-name" required class="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">Username Baru</label>
+                                <input type="text" id="reg-username" required class="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">Password</label>
+                                <input type="password" id="reg-password" required class="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-500" placeholder="••••••••">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1">Pilih Jabatan (Role)</label>
+                                <select id="reg-role" onchange="toggleSecretTokenField()" class="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-500">
+                                    <option value="siswa">Siswa (Kelas 8 SMP)</option>
+                                    <option value="guru">Guru Pengajar</option>
+                                </select>
+                            </div>
+                            <div id="wrapper-secret-token" class="hidden animate-fade-in">
+                                <label class="block text-[10px] font-bold text-rose-600 uppercase tracking-wider mb-1"><i class="fa-solid fa-key"></i> Input Kode Rahasia Guru</label>
+                                <input type="password" id="reg-token" class="w-full px-4 py-2 bg-rose-50/50 border border-rose-200 rounded-xl text-sm focus:outline-none focus:border-rose-500" placeholder="Masukkan token keamanan">
+                            </div>
+                            <button type="submit" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold text-xs hover:bg-emerald-700 shadow-lg transition-all mt-2">Registrasi Selesai</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- VIEW 3: DASHBOARD SISWA -->
+        <main id="view-siswa" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 my-6 space-y-6">
+            <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-white/15 text-white text-[10px] uppercase tracking-wider font-bold px-3 py-1 rounded-full backdrop-blur-md">Ruang Siswa</span>
+                    <h1 class="text-xl sm:text-3xl font-extrabold mt-3 tracking-tight">Selamat Datang Kembali! 📚</h1>
+                    <p class="text-indigo-100/90 text-xs mt-2 leading-relaxed">Silakan isi lembar absensi kehadiran, pelajari materi, atau selesaikan kuis evaluasi mandiri.</p>
+                    <p class="text-indigo-100/90 text-xs mt-1 leading-relaxed">Silahkan join jika pertemuan ONLINE.</p>
+                    <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <a href="https://forms.gle/mZmAvsRWruB5YD779" target="_blank" class="text-center bg-amber-500 text-slate-950 font-bold px-5 py-3 rounded-xl shadow-lg hover:bg-amber-400 transition-all text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-signature"></i> Isi Absensi Utama (Google Form)
+                        </a>
+                        <a href="https://us02web.zoom.us/j/89074299787?pwd=yJu9qXLRRU2yE4Fmlx6a7QvOF2Zkob.1" target="_blank" class="text-center bg-amber-500 text-slate-950 font-bold px-5 py-3 rounded-xl shadow-lg hover:bg-amber-400 transition-all text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-video"></i> Link Utama ZOOM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="lg:col-span-2 space-y-4">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-book-bookmark text-indigo-600"></i> Repositori Materi Terbaru</h2>
+                    <div id="materi-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-clipboard-question text-indigo-600"></i> Ujian Evaluasi Mandiri</h2>
+                    <div id="kuis-container" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- MODAL QUIZ WORKER -->
+            <div id="quiz-worker-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
+                        <h3 id="worker-quiz-title" class="text-sm font-bold text-slate-900 pr-2 truncate">Mengerjakan Kuis</h3>
+                        <button onclick="closeQuizWorker()" class="text-slate-400 hover:text-slate-600 text-sm p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+                    </div>
+                    <form id="quiz-attempt-form" onsubmit="submitQuizAttempt(event)">
+                        <div id="quiz-questions-list" class="space-y-5"></div>
+                        <div class="border-t border-slate-100 pt-4 mt-5 flex justify-end">
+                            <button type="submit" class="w-full sm:w-auto bg-indigo-600 text-white font-bold text-xs px-5 py-3 rounded-xl hover:bg-indigo-700 transition-all">Kirim Jawaban</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- VIEW 4: DASHBOARD GURU -->
+        <main id="view-guru" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 my-6 space-y-6">
+            <div class="bg-gradient-to-br from-emerald-600 to-teal-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Panel Manajemen Pendidik 🧑‍🏫</h1>
+                <p class="text-emerald-100/90 text-xs mt-1">Unggah materi pembelajaran, hapus konten lama, serta distribusikan paket ujian siswa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Form Upload Materi -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-sm font-bold mb-4 text-slate-900 flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i> Publikasikan Bahan Pembelajaran</h2>
+                    <form onsubmit="addMateri(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Judul Bahasan / Mata Pelajaran</label>
+                            <input type="text" id="mat-title" required placeholder="Contoh: IPA - Bab 3 Struktur Tumbuhan" class="w-full px-4 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kategori Media</label>
+                                <select id="mat-type" onchange="adaptMateriForm()" class="w-full px-4 py-2 border border-slate-200 rounded-xl text-xs bg-white">
+                                    <option value="text">📄 Ringkasan Dokumen Teks</option>
+                                    <option value="gdrive">🤖 Google Drive Shared File</option>
+                                    <option value="youtube">🎬 Tautan Video Youtube</option>
+                                </select>
+                            </div>
+                            <div id="wrapper-mat-url" class="hidden">
+                                <label id="label-mat-url" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">URL Tautan</label>
+                                <input type="url" id="mat-url" placeholder="https://..." class="w-full px-4 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Petunjuk & Deskripsi Singkat</label>
+                            <textarea id="mat-desc" rows="3" required placeholder="Deskripsi instruksi..." class="w-full px-4 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-emerald-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-600 text-white py-2.5 rounded-xl font-bold text-xs hover:bg-emerald-700 transition-all">Publikasikan Konten</button>
+                    </form>
+                </div>
+
+                <!-- Form Buat Paket Kuis -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-4 gap-2">
+                        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-square-plus text-teal-600"></i> Buat Kumpulan Paket Kuis</h2>
+                        <span id="quiz-counter-badge" class="text-[10px] bg-slate-100 px-2 py-0.5 rounded font-bold text-slate-600 whitespace-nowrap">0 Soal Terpilih</span>
+                    </div>
+                    <form onsubmit="handleCreateQuizPackage(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nama / Topik Evaluasi</label>
+                            <input type="text" id="quiz-package-title" required placeholder="Contoh: Penilaian Harian Matematika" class="w-full px-4 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-teal-500">
+                        </div>
+                        <div class="border border-slate-200 p-4 rounded-xl bg-slate-50/50 space-y-3">
+                            <span class="text-[10px] font-bold text-indigo-600 uppercase block" id="question-builder-number">Butir Soal</span>
+                            <input type="text" id="quiz-q-input" placeholder="Isi redaksi pertanyaan..." class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input type="text" id="quiz-optA-input" placeholder="Jawaban A" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white">
+                                <input type="text" id="quiz-optB-input" placeholder="Jawaban B" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white">
+                                <input type="text" id="quiz-optC-input" placeholder="Jawaban C" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white">
+                                <input type="text" id="quiz-optD-input" placeholder="Jawaban D" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Kunci Jawaban Valid</label>
+                                <select id="quiz-correct-key" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white">
+                                    <option value="A">Opsi A</option>
+                                    <option value="B">Opsi B</option>
+                                    <option value="C">Opsi C</option>
+                                    <option value="D">Opsi D</option>
+                                </select>
+                            </div>
+                            <button type="button" onclick="pushQuestionToDraft()" class="w-full bg-slate-800 text-white font-bold text-[11px] py-2 rounded-lg hover:bg-slate-900 transition-all">+ Simpan Soal ke Paket</button>
+                        </div>
+                        <button type="submit" class="w-full bg-teal-600 text-white py-2.5 rounded-xl font-bold text-xs hover:bg-teal-700 transition-all">Rilis Paket Kuis ke Siswa</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Kontrol Monitor Bahan Ajar & Kuis oleh Guru -->
+            <div class="space-y-4 pt-4">
+                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-sliders text-emerald-600"></i> Manajemen Konten Aktif</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Daftar Materi yang Diberikan</h3>
+                        <div id="guru-materi-list" class="space-y-2 divide-y divide-slate-100"></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Daftar Kuis Aktif</h3>
+                        <div id="guru-quiz-list" class="space-y-2 divide-y divide-slate-100"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL NILAI REKAPITULASI GURU -->
+            <div class="space-y-4 pt-4">
+                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-user-chart text-indigo-600"></i> Panel Rekapitulasi Nilai Ujian Siswa</h2>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100/80 border-b border-slate-200 text-slate-700 font-bold uppercase tracking-wider">
+                                    <th class="p-4 whitespace-nowrap">Nama Lengkap Siswa</th>
+                                    <th class="p-4 whitespace-nowrap">Username Akun</th>
+                                    <th class="p-4 whitespace-nowrap">Nama Topik Kuis</th>
+                                    <th class="p-4 text-center whitespace-nowrap">Skor Hasil Akhir</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guru-panel-nilai-body" class="divide-y divide-slate-100 font-medium text-slate-700">
+                                <!-- Data diisi dinamis oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-white border-t border-slate-100 mt-12 sm:mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex flex-col sm:flex-row items-center justify-between gap-2 py-4 sm:py-0 text-[10px] sm:text-xs text-slate-500 text-center sm:text-left">
+                <p>&copy; 2026 SITI KHOIRUN NISA - EduSmart Pro Ecosystem.</p>
+                <p>Platform Unggulan Kelas 8 v2.6</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT SYSTEM CORE -->
+    <script>
+        const SECRET_GURU_TOKEN = "GURU2026";
+
+        let APP_USERS = JSON.parse(localStorage.getItem('edu_users')) || [
+            { username: 'siswa8', password: '123', name: 'Budi Santoso', role: 'siswa' },
+            { username: 'guru8', password: '123', name: 'Siti Khoirun Nisa, S.Pd', role: 'guru' }
+        ];
+        
+        let APP_MATERI = JSON.parse(localStorage.getItem('edu_materi')) || [
+            { id: 1, title: 'Matematika - Bab 1 Aljabar Linear', type: 'text', desc: 'Pelajari konsep dasar variabel dan pemindahan ruas matematika.', url: '' },
+            { id: 2, title: 'IPA Fisika - Tekanan Zat Cair', type: 'youtube', desc: 'Tonton video demonstrasi hukum Archimedes berikut.', url: 'https://youtube.com' }
+        ];
+
+        let APP_QUIZ = JSON.parse(localStorage.getItem('edu_quiz')) || [
+            {
+                id: 1,
+                title: 'Kuis Harian 1 Bahasa Indonesia',
+                questions: [
+                    { q: 'Apakah ide pokok teks paragraf utama?', a: 'Gagasan Inti', b: 'Kalimat Penjelas', c: 'Kata Sifat', d: 'Majas Metfora', correct: 'A' },
+                    { q: 'Unsur 5W+1H yang menanyakan latar tempat adalah?', a: 'Kapan', b: 'Di mana', c: 'Siapa', d: 'Mengapa', correct: 'B' }
+                ]
+            }
+        ];
+
+        let APP_GRADES = JSON.parse(localStorage.getItem('edu_grades')) || {
+            "siswa8_1": 100
+        };
+
+        let currentUser = JSON.parse(sessionStorage.getItem('edu_session')) || null;
+        let currentDraftQuestions = [];
+        let activeQuizWorking = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            localStorage.setItem('edu_users', JSON.stringify(APP_USERS));
+            localStorage.setItem('edu_grades', JSON.stringify(APP_GRADES));
+            syncRenderData();
+            checkSessionState();
+        });
+
+        // TOGGLE MOBILE MENU DROP DOWN
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('btn-mobile-menu').querySelector('i');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fa-solid fa-xmark";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars";
+            }
+        }
+
+        function checkSessionState() {
+            if (currentUser) {
+                document.getElementById('user-profile-nav').classList.remove('hidden');
+                document.getElementById('user-profile-nav').classList.add('flex');
+                document.getElementById('user-display-name').innerText = currentUser.name;
+                document.getElementById('nav-divider').classList.remove('hidden');
+                document.getElementById('btn-auth-text').innerText = "Logout";
+                document.getElementById('badge-role').innerText = `Akses: ${currentUser.role.toUpperCase()}`;
+                navigateTo(currentUser.role);
+            } else {
+                document.getElementById('user-profile-nav').classList.remove('flex');
+                document.getElementById('user-profile-nav').classList.add('hidden');
+                document.getElementById('nav-divider').classList.add('hidden');
+                document.getElementById('btn-auth-text').innerText = "Masuk";
+                document.getElementById('badge-role').innerText = "Platform LMS Kelas 8";
+                navigateTo('landing');
+            }
+        }
+
+        function navigateTo(viewName) {
+            const views = ['view-landing', 'view-auth', 'view-siswa', 'view-guru'];
+            views.forEach(v => document.getElementById(v).classList.add('hidden'));
+            
+            document.getElementById('public-nav-links').classList.add('hidden');
+            document.getElementById('btn-mobile-menu').classList.add('hidden');
+            
+            if (viewName === 'landing') {
+                document.getElementById('public-nav-links').classList.remove('hidden');
+                document.getElementById('btn-mobile-menu').classList.remove('hidden');
+            }
+
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            
+            // Auto close mobile dropdown on navigation
+            document.getElementById('mobile-menu').classList.add('hidden');
+            const mobileIcon = document.getElementById('btn-mobile-menu').querySelector('i');
+            if(mobileIcon) mobileIcon.className = "fa-solid fa-bars";
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleAuthNavAction() {
+            if (currentUser) {
+                sessionStorage.removeItem('edu_session');
+                currentUser = null;
+                checkSessionState();
+            } else {
+                navigateTo('auth');
+            }
+        }
+
+        function toggleAuthTab(type) {
+            if (type === 'login') {
+                document.getElementById('tab-login').className = "w-1/2 py-2 rounded-lg font-bold text-xs transition-all duration-300 bg-white text-indigo-600 shadow-sm";
+                document.getElementById('tab-register').className = "w-1/2 py-2 rounded-lg font-medium text-xs transition-all duration-300 text-slate-500 hover:text-slate-800";
+                document.getElementById('form-login').classList.remove('hidden');
+                document.getElementById('form-register').classList.add('hidden');
+            } else {
+                document.getElementById('tab-register').className = "w-1/2 py-2 rounded-lg font-bold text-xs transition-all duration-300 bg-white text-emerald-600 shadow-sm";
+                document.getElementById('tab-login').className = "w-1/2 py-2 rounded-lg font-medium text-xs transition-all duration-300 text-slate-500 hover:text-slate-800";
+                document.getElementById('form-register').classList.remove('hidden');
+                document.getElementById('form-login').classList.add('hidden');
+                toggleSecretTokenField();
+            }
+        }
+
+        function toggleSecretTokenField() {
+            const role = document.getElementById('reg-role').value;
+            const tokenField = document.getElementById('wrapper-secret-token');
+            if (role === 'guru') {
+                tokenField.classList.remove('hidden');
+                document.getElementById('reg-token').required = true;
+            } else {
+                tokenField.classList.add('hidden');
+                document.getElementById('reg-token').required = false;
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const p = document.getElementById('login-password').value;
+
+            const account = APP_USERS.find(user => user.username === u && user.password === p);
+            if (account) {
+                currentUser = account;
+                sessionStorage.setItem('edu_session', JSON.stringify(currentUser));
+                document.getElementById('form-login').reset();
+                checkSessionState();
+            } else {
+                alert('Otoritas Gagal! Kredensial username atau password tidak valid.');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const role = document.getElementById('reg-role').value;
+
+            if (role === 'guru') {
+                const inputtedToken = document.getElementById('reg-token').value;
+                if (inputtedToken !== SECRET_GURU_TOKEN) {
+                    alert('Registrasi Ditolak! Token Rahasia Keamanan Guru salah.');
+                    return;
+                }
+            }
+
+            if (APP_USERS.some(x => x.username === username)) {
+                return alert('Username sudah terpakai!');
+            }
+
+            const newUser = { username, password, name, role };
+            APP_USERS.push(newUser);
+            localStorage.setItem('edu_users', JSON.stringify(APP_USERS));
+            
+            alert('Registrasi akun sukses! Silakan login.');
+            document.getElementById('form-register').reset();
+            toggleAuthTab('login');
+        }
+
+        function adaptMateriForm() {
+            const type = document.getElementById('mat-type').value;
+            const wrap = document.getElementById('wrapper-mat-url');
+            const lbl = document.getElementById('label-mat-url');
+            const inp = document.getElementById('mat-url');
+
+            if (type === 'text') {
+                wrap.classList.add('hidden');
+                inp.required = false;
+            } else {
+                wrap.classList.remove('hidden');
+                inp.required = true;
+                lbl.innerText = type === 'youtube' ? 'URL Link Video YouTube' : 'URL Link Google Drive Share';
+            }
+        }
+
+        function addMateri(e) {
+            e.preventDefault();
+            const title = document.getElementById('mat-title').value;
+            const type = document.getElementById('mat-type').value;
+            const url = document.getElementById('mat-url').value;
+            const desc = document.getElementById('mat-desc').value;
+
+            const newMat = { id: Date.now(), title, type, url, desc };
+            APP_MATERI.push(newMat);
+            localStorage.setItem('edu_materi', JSON.stringify(APP_MATERI));
+            
+            e.target.reset();
+            adaptMateriForm();
+            syncRenderData();
+            alert('Materi sukses dipublikasikan!');
+        }
+
+        function deleteMateri(id) {
+            if (confirm('Apakah Anda yakin menghapus materi ini?')) {
+                APP_MATERI = APP_MATERI.filter(item => item.id !== id);
+                localStorage.setItem('edu_materi', JSON.stringify(APP_MATERI));
+                syncRenderData();
+            }
+        }
+
+        // Hapus Kuis per ID
+        function deleteQuiz(id) {
+            if (confirm('Hapus paket kuis ini dari daftar kuis aktif?')) {
+                APP_QUIZ = APP_QUIZ.filter(item => item.id !== id);
+                localStorage.setItem('edu_quiz', JSON.stringify(APP_QUIZ));
+                syncRenderData();
+            }
+        }
+
+        function pushQuestionToDraft() {
+            const q = document.getElementById('quiz-q-input').value;
+            const a = document.getElementById('quiz-optA-input').value;
+            const b = document.getElementById('quiz-optB-input').value;
+            const c = document.getElementById('quiz-optC-input').value;
+            const d = document.getElementById('quiz-optD-input').value;
+            const correct = document.getElementById('quiz-correct-key').value;
+
+            if(!q || !a || !b || !c || !d) {
+                return alert('Mohon lengkapi teks pertanyaan beserta seluruh opsi jawaban!');
+            }
+
+            currentDraftQuestions.push({ q, a, b, c, d, correct });
+            document.getElementById('quiz-counter-badge').innerText = `${currentDraftQuestions.length} Soal Terpilih`;
+            
+            document.getElementById('quiz-q-input').value = '';
+            document.getElementById('quiz-optA-input').value = '';
+            document.getElementById('quiz-optB-input').value = '';
+            document.getElementById('quiz-optC-input').value = '';
+            document.getElementById('quiz-optD-input').value = '';
+            alert('Soal sukses disimpan ke dalam paket draf.');
+        }
+
+        function handleCreateQuizPackage(e) {
+            e.preventDefault();
+            const title = document.getElementById('quiz-package-title').value;
+
+            if (currentDraftQuestions.length === 0) {
+                return alert('Paket gagal dirilis! Butir soal kosong.');
+            }
+
+            const newQuiz = {
+                id: Date.now(),
+                title: title,
+                questions: currentDraftQuestions
+            };
+
+            APP_QUIZ.push(newQuiz);
+            localStorage.setItem('edu_quiz', JSON.stringify(APP_QUIZ));
+
+            currentDraftQuestions = [];
+            document.getElementById('quiz-counter-badge').innerText = `0 Soal Terpilih`;
+            e.target.reset();
+            syncRenderData();
+            alert('Paket Ujian Kuis Kategori Baru Berhasil Dirilis!');
+        }
+
+        function openQuizWorker(quizId) {
+            const targetQuiz = APP_QUIZ.find(q => q.id === quizId);
+            if (!targetQuiz) return;
+
+            const gradeKey = `${currentUser.username}_${quizId}`;
+            if (APP_GRADES[gradeKey] !== undefined) {
+                alert("Anda terdeteksi telah menyelesaikan kuis ini!");
+                return;
+            }
+
+            activeQuizWorking = targetQuiz;
+            document.getElementById('worker-quiz-title').innerText = `Mengerjakan: ${targetQuiz.title}`;
+            
+            const area = document.getElementById('quiz-questions-list');
+            area.innerHTML = '';
+
+            targetQuiz.questions.forEach((item, index) => {
+                area.innerHTML += `
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-2">
+                        <p class="text-xs font-semibold text-slate-800"><span class="text-indigo-600 font-bold">${index + 1}.</span> ${item.q}</p>
+                        <div class="grid grid-cols-1 gap-2.5 pt-1 text-xs">
+                            <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="q_${index}" value="A" required> <span><b class="text-slate-400">A.</b> ${item.a}</span></label>
+                            <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="q_${index}" value="B"> <span><b class="text-slate-400">B.</b> ${item.b}</span></label>
+                            <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="q_${index}" value="C"> <span><b class="text-slate-400">C.</b> ${item.c}</span></label>
+                            <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50"><input type="radio" name="q_${index}" value="D"> <span><b class="text-slate-400">D.</b> ${item.d}</span></label>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('quiz-worker-modal').classList.remove('hidden');
+        }
+
+        function closeQuizWorker() {
+            document.getElementById('quiz-worker-modal').classList.add('hidden');
+            document.getElementById('quiz-attempt-form').reset();
+            activeQuizWorking = null;
+        }
+
+        function submitQuizAttempt(e) {
+            e.preventDefault();
+            if (!activeQuizWorking) return;
+
+            let correctCount = 0;
+            const totalQuestions = activeQuizWorking.questions.length;
+
+            activeQuizWorking.questions.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+                if (selected && selected.value === item.correct) {
+                    correctCount++;
+                }
+            });
+
+            const finalScore = Math.round((correctCount / totalQuestions) * 100);
+
+            const gradeKey = `${currentUser.username}_${activeQuizWorking.id}`;
+            APP_GRADES[gradeKey] = finalScore;
+            localStorage.setItem('edu_grades', JSON.stringify(APP_GRADES));
+
+            alert(`Kuis selesai dikirim!\nHasil Evaluasi Anda: Nilai ${finalScore} / 100.`);
+            closeQuizWorker();
+            syncRenderData();
+        }
+
+        function syncRenderData() {
+            const sMateriBox = document.getElementById('materi-container');
+            const sKuisBox = document.getElementById('kuis-container');
+            
+            sMateriBox.innerHTML = '';
+            sKuisBox.innerHTML = '';
+
+            if (APP_MATERI.length === 0) {
+                sMateriBox.innerHTML = `<p class="text-xs text-slate-400 italic col-span-2 py-4">Belum ada unggahan materi dari guru.</p>`;
+            } else {
+                APP_MATERI.forEach(m => {
+                    let actionBtn = m.url ? `<a href="${m.url}" target="_blank" class="text-[11px] font-bold text-indigo-600 flex items-center gap-1 hover:underline">Buka Tautan Media <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>` : `<span class="text-[10px] text-slate-400 italic">Materi Dokumen Teks Mandiri</span>`;
+                    sMateriBox.innerHTML += `
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+                            <div class="space-y-1.5">
+                                <span class="text-[9px] bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded text-indigo-600 font-bold uppercase">${m.type}</span>
+                                <h3 class="text-xs font-bold text-slate-900">${m.title}</h3>
+                                <p class="text-[11px] text-slate-500 leading-relaxed">${m.desc}</p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-50 flex justify-between items-center">${actionBtn}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            if (APP_QUIZ.length === 0) {
+                sKuisBox.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Tidak ada kuis aktif saat ini.</p>`;
+            } else {
+                APP_QUIZ.forEach(q => {
+                    const gradeKey = currentUser ? `${currentUser.username}_${q.id}` : null;
+                    const hasDone = gradeKey && APP_GRADES[gradeKey] !== undefined;
+                    
+                    let kuisActionNode = '';
+                    if (hasDone) {
+                        const score = APP_GRADES[gradeKey];
+                        let badgeColor = score >= 75 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200';
+                        kuisActionNode = `
+                            <div class="w-full text-center p-2.5 rounded-xl border ${badgeColor} text-xs font-bold space-y-1">
+                                <p><i class="fa-solid fa-circle-check"></i> Selesai Dikerjakan</p>
+                                <p class="text-sm tracking-tight">Nilai Perolehan: <span class="text-base">${score}</span></p>
+                            </div>
+                        `;
+                    } else {
+                        kuisActionNode = `
+                            <button onclick="openQuizWorker(${q.id})" class="w-full bg-indigo-600 text-white font-bold text-xs py-2.5 rounded-xl hover:bg-indigo-700 transition-all shadow-sm">
+                                <i class="fa-solid fa-pen-to-square"></i> Mulai Ujian Kuis
+                            </button>
+                        `;
+                    }
+
+                    sKuisBox.innerHTML += `
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <div class="space-y-1">
+                                <h3 class="text-xs font-bold text-slate-900">${q.title}</h3>
+                                <p class="text-[10px] text-slate-400 font-medium"><i class="fa-regular fa-file-lines"></i> Kapasitas Muatan: ${q.questions.length} Butir Soal</p>
+                            </div>
+                            ${kuisActionNode}
+                        </div>
+                    `;
+                });
+            }
+
+            const gMateriBox = document.getElementById('guru-materi-list');
+            const gQuizBox = document.getElementById('guru-quiz-list');
+
+            gMateriBox.innerHTML = '';
+            gQuizBox.innerHTML = '';
+
+            if(APP_MATERI.length === 0) {
+                gMateriBox.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Belum ada materi terbit.</p>`;
+            } else {
+                APP_MATERI.forEach(m => {
+                    gMateriBox.innerHTML += `
+                        <div class="py-2.5 flex justify-between items-center gap-4">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">${m.title}</p>
+                                <p class="text-[10px] text-slate-400 uppercase font-semibold">Tipe: ${m.type}</p>
+                            </div>
+                            <button onclick="deleteMateri(${m.id})" class="text-[11px] text-red-600 font-bold bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                                <i class="fa-regular fa-trash-can"></i> Hapus
+                            </button>
+                        </div>
+                    `;
+                });
+            }
+
+            if(APP_QUIZ.length === 0) {
+                gQuizBox.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Belum ada kuis terbit.</p>`;
+            } else {
+                APP_QUIZ.forEach(q => {
+                    gQuizBox.innerHTML += `
+                        <div class="py-2.5 flex justify-between items-center gap-4">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">${q.title}</p>
+                                <p class="text-[10px] text-slate-400 font-semibold">${q.questions.length} Soal</p>
+                            </div>
+                            <button onclick="deleteQuiz(${q.id})" class="text-[11px] text-rose-600 font-semibold bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg transition-all">
+                                <i class="fa-solid fa-circle-minus"></i> Hapus
+                            </button>
+                        </div>
+                    `;
+                });
+            }
+
+            const gPanelNilaiBody = document.getElementById('guru-panel-nilai-body');
+            gPanelNilaiBody.innerHTML = '';
+
+            const gradeKeys = Object.keys(APP_GRADES);
+
+            if (gradeKeys.length === 0) {
+                gPanelNilaiBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="p-4 text-center text-xs text-slate-400 italic">Belum ada riwayat pengerjaan kuis dari siswa.</td>
+                    </tr>
+                `;
+            } else {
+                gradeKeys.forEach(key => {
+                    const parts = key.split('_');
+                    const uName = parts[0];
+                    const qId = parseInt(parts[1]);
+
+                    const studentData = APP_USERS.find(u => u.username === uName);
+                    const quizData = APP_QUIZ.find(q => q.id === qId);
+
+                    const finalStudentName = studentData ? studentData.name : "Akun Terhapus";
+                    const finalQuizTitle = quizData ? quizData.title : `Kuis Pasca-Hapus (ID: ${qId})`;
+                    const score = APP_GRADES[key];
+
+                    let textScoreColor = score >= 75 ? 'text-emerald-600 font-extrabold bg-emerald-50' : 'text-rose-600 font-extrabold bg-rose-50';
+
+                    gPanelNilaiBody.innerHTML += `
+                        <tr class="hover:bg-slate-50/80 transition-colors">
+                            <td class="p-4 text-xs font-bold text-slate-900 whitespace-nowrap">${finalStudentName}</td>
+                            <td class="p-4 text-xs text-slate-500 whitespace-nowrap">@${uName}</td>
+                            <td class="p-4 text-xs font-medium text-slate-600 whitespace-nowrap">${finalQuizTitle}</td>
+                            <td class="p-4 text-center whitespace-nowrap">
+                                <span class="inline-block text-xs px-3 py-1 rounded-full ${textScoreColor}">${score}</span>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
